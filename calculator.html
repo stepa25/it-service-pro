@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор IT-аудита - IT-Сервис ПРО</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-laptop-code"></i>
+                IT-Сервис ПРО
+            </a>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="services.html">Услуги</a></li>
+                <li><a href="calculator.html">Калькулятор аудита</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <div class="container page-content">
+        <h1 class="page-title">Калькулятор IT-аудита</h1>
+        
+        <div class="calculator-intro">
+            <p>
+                Используйте этот калькулятор для получения ориентировочной стоимости IT-аудита вашей компании. 
+                Аудит поможет выявить слабые места в IT-инфраструктуре, оценить уровень безопасности 
+                и получить рекомендации по оптимизации IT-процессов.
+            </p>
+            <p>
+                Заполните форму ниже, указав параметры вашей IT-инфраструктуры. 
+                После расчета вы получите детальную смету с разбивкой по категориям.
+            </p>
+        </div>
+        
+        <section class="section" id="calculator">
+            <div class="calculator-section">
+                <form id="auditCalculator" class="calculator-form">
+                    <div class="form-group">
+                        <label for="employees">Количество сотрудников:</label>
+                        <input type="number" id="employees" min="1" max="1000" value="10" required>
+                        <div class="form-hint">Укажите общее количество сотрудников, которые используют IT-инфраструктуру</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="servers">Количество серверов:</label>
+                        <input type="number" id="servers" min="0" max="100" value="1" required>
+                        <div class="form-hint">Физические и виртуальные серверы (включая облачные)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="workstations">Количество рабочих станций:</label>
+                        <input type="number" id="workstations" min="1" max="500" value="15" required>
+                        <div class="form-hint">Персональные компьютеры, ноутбуки, тонкие клиенты</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="complexity">Сложность инфраструктуры:</label>
+                        <select id="complexity" required>
+                            <option value="1">Простая (офисные ПК, локальная сеть)</option>
+                            <option value="1.5" selected>Средняя (сервер, Wi-Fi, сетевое оборудование)</option>
+                            <option value="2">Сложная (несколько серверов, VPN, системы мониторинга)</option>
+                            <option value="2.5">Очень сложная (распределенная инфраструктура, облачные сервисы)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="security">Уровень безопасности:</label>
+                        <select id="security" required>
+                            <option value="1" selected>Базовый (антивирус, фаервол)</option>
+                            <option value="1.3">Повышенный (шифрование, двухфакторная аутентификация)</option>
+                            <option value="1.6">Высокий (системы обнаружения вторжений, аудит безопасности)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="report">Детализация отчета:</label>
+                        <select id="report" required>
+                            <option value="1" selected>Стандартный отчет</option>
+                            <option value="1.2">Расширенный отчет с рекомендациями</option>
+                            <option value="1.5">Полный отчет с планом внедрения</option>
+                        </select>
+                    </div>
+                </form>
+                
+                <div class="form-actions">
+                    <button type="button" id="calculateBtn" class="calculate-btn">
+                        <i class="fas fa-calculator"></i> Рассчитать стоимость
+                    </button>
+                    
+                    <button type="button" id="resetBtn" class="reset-btn">
+                        <i class="fas fa-redo"></i> Сбросить
+                    </button>
+                </div>
+                
+                <div id="result" class="result">
+                </div>
+            </div>
+        </section>
+        
+        <section class="section audit-includes">
+            <h2 class="section-title">Что включает IT-аудит</h2>
+            
+            <div class="includes-grid">
+                <div class="include-card">
+                    <div class="include-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Анализ инфраструктуры</h3>
+                    <p>Оценка состояния серверов, сетевого оборудования, рабочих станций и периферийных устройств.</p>
+                </div>
+                
+                <div class="include-card">
+                    <div class="include-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Проверка безопасности</h3>
+                    <p>Анализ уязвимостей, оценка политик безопасности, проверка систем резервного копирования.</p>
+                </div>
+                
+                <div class="include-card">
+                    <div class="include-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Оптимизация процессов</h3>
+                    <p>Выявление узких мест в IT-процессах и рекомендации по повышению эффективности.</p>
+                </div>
+                
+                <div class="include-card">
+                    <div class="include-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Детальный отчет</h3>
+                    <p>Подробный отчет с выводами, рекомендациями и планом действий по устранению проблем.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>IT-Сервис ПРО</h3>
+                    <p>Профессиональные IT-услуги для бизнеса любого масштаба. С 2010 года помогаем компаниям расти с помощью технологий.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Услуги</h3>
+                    <ul>
+                        <li><a href="services.html">IT-аудит и консалтинг</a></li>
+                        <li><a href="services.html">Разработка ПО</a></li>
+                        <li><a href="services.html">Техническая поддержка</a></li>
+                        <li><a href="services.html">Кибербезопасность</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Технологическая, 15</li>
+                        <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                        <li><i class="fas fa-envelope"></i> info@itservice-pro.ru</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 IT-Сервис ПРО. Все права защищены.
+            </div>
+        </div>
+    </footer>
+    
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculateBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const resultDiv = document.getElementById('result');
+            const form = document.getElementById('auditCalculator');
+            
+            const animateOnScroll = function() {
+                const cards = document.querySelectorAll('.include-card');
+                
+                cards.forEach(card => {
+                    const cardPosition = card.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if (cardPosition < screenPosition) {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            document.querySelectorAll('.include-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            
+            // Запуск анимации при загрузке и прокрутке
+            window.addEventListener('scroll', animateOnScroll);
+            setTimeout(animateOnScroll, 300);
+            
+            calculateBtn.addEventListener('click', function() {
+                this.style.backgroundColor = '#4dabf7';
+                setTimeout(() => {
+                    this.style.backgroundColor = '#1a2a6c';
+                }, 300);
+                
+                const employees = parseInt(document.getElementById('employees').value) || 0;
+                const servers = parseInt(document.getElementById('servers').value) || 0;
+                const workstations = parseInt(document.getElementById('workstations').value) || 0;
+                const complexity = parseFloat(document.getElementById('complexity').value) || 1;
+                const security = parseFloat(document.getElementById('security').value) || 1;
+                const report = parseFloat(document.getElementById('report').value) || 1;
+                
+                if (employees <= 0) {
+                    alert('Пожалуйста, укажите корректное количество сотрудников');
+                    return;
+                }
+                
+                if (workstations <= 0) {
+                    alert('Пожалуйста, укажите корректное количество рабочих станций');
+                    return;
+                }
+                
+                let baseCost = 15000;
+                
+                let totalCost = baseCost;
+                totalCost += employees * 500; // За каждого сотрудника
+                totalCost += servers * 8000; // За каждый сервер
+                totalCost += workstations * 300; // За каждую рабочую станцию
+                
+                totalCost *= complexity;
+                totalCost *= security;
+                totalCost *= report;
+                
+                totalCost = Math.round(totalCost);
+                
+                const analysisCost = Math.round(baseCost * complexity);
+                const employeesCost = Math.round(employees * 500 * complexity);
+                const serversCost = Math.round(servers * 8000 * complexity);
+                const workstationsCost = Math.round(workstations * 300 * complexity);
+                const securityCost = Math.round(totalCost * (security - 1));
+                const reportCost = Math.round(totalCost * (report - 1));
+                
+                const formattedCost = totalCost.toLocaleString('ru-RU');
+                const formattedAnalysisCost = analysisCost.toLocaleString('ru-RU');
+                const formattedEmployeesCost = employeesCost.toLocaleString('ru-RU');
+                const formattedServersCost = serversCost.toLocaleString('ru-RU');
+                const formattedWorkstationsCost = workstationsCost.toLocaleString('ru-RU');
+                const formattedSecurityCost = securityCost.toLocaleString('ru-RU');
+                const formattedReportCost = reportCost.toLocaleString('ru-RU');
+                
+                resultDiv.innerHTML = `
+                    <div class="result-header">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h3>Ориентировочная стоимость IT-аудита</h3>
+                    </div>
+                    
+                    <div class="total-cost">
+                        <div class="total-amount">${formattedCost} ₽</div>
+                        <div class="total-label">Общая стоимость</div>
+                    </div>
+                    
+                    <div class="cost-breakdown">
+                        <h4>Детализация стоимости:</h4>
+                        <div class="breakdown-item">
+                            <span>Базовый анализ инфраструктуры</span>
+                            <span>${formattedAnalysisCost} ₽</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Анализ по сотрудникам (${employees} чел.)</span>
+                            <span>${formattedEmployeesCost} ₽</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Анализ серверов (${servers} шт.)</span>
+                            <span>${formattedServersCost} ₽</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Анализ рабочих станций (${workstations} шт.)</span>
+                            <span>${formattedWorkstationsCost} ₽</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Проверка безопасности (коэф. ${security})</span>
+                            <span>${formattedSecurityCost} ₽</span>
+                        </div>
+                        <div class="breakdown-item">
+                            <span>Подготовка отчета (коэф. ${report})</span>
+                            <span>${formattedReportCost} ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-footer">
+                        <p><i class="fas fa-info-circle"></i> Точная стоимость будет определена после детального обсуждения ваших потребностей</p>
+                        <button id="contactBtn" class="contact-btn">
+                            <i class="fas fa-envelope"></i> Заказать аудит
+                        </button>
+                    </div>
+                `;
+                
+                resultDiv.style.display = 'block';
+                resultDiv.style.animation = 'none';
+                setTimeout(() => {
+                    resultDiv.style.animation = 'fadeIn 0.8s ease';
+                }, 10);
+                
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                document.getElementById('contactBtn').addEventListener('click', function() {
+                    alert('Спасибо за интерес! Наша команда свяжется с вами в ближайшее время для обсуждения деталей аудита.');
+                });
+            });
+            
+            resetBtn.addEventListener('click', function() {
+                form.reset();
+                resultDiv.style.display = 'none';
+                
+                this.style.backgroundColor = '#ff6b6b';
+                setTimeout(() => {
+                    this.style.backgroundColor = '#495057';
+                }, 300);
+            });
+        });
+    </script>
+</body>
+</html>
